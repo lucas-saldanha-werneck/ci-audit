@@ -1,0 +1,30 @@
+# EXAMPLE file, invented for this demo. Not from any real project.
+stages: [build, test, deploy, release]
+
+variables:
+  DEPLOY_PASSWORD: "example-value"
+
+build-app:
+  image: node
+  stage: build
+  script:
+    - npm ci
+    - npm run build
+
+unit-tests:
+  image: node:20
+  stage: tests
+  needs: [build-app, lint]
+  script:
+    - npm test
+  only:
+    - main
+
+deploy-prod:
+  stage: deploy
+  script:
+    - curl -fsSL https://example.invalid/install.sh | sh
+    - ./deploy.sh
+
+empty-job:
+  stage: test
